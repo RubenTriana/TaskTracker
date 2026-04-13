@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+:root {
+  --bg-dark: #000000;
+  --neon-pink: #ff00de;
+  --neon-cyan: #00f6ff;
+  --neon-green: #39ff14;
+  --neon-purple: #9400d3;
+  --neon-yellow: #fff000;
+  
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  
+  --font-arcade: 'Press Start 2P', cursive;
+  --font-mono: 'VT323', monospace;
+  
+  --shadow-pink: 0 0 10px #ff00de, 0 0 20px #ff00de;
+  --shadow-cyan: 0 0 10px #00f6ff, 0 0 20px #00f6ff;
+  --shadow-green: 0 0 10px #39ff14, 0 0 20px #39ff14;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect x="0" y="0" width="20" height="20" fill="none" /><rect x="8" y="0" width="4" height="20" fill="cyan" /><rect x="0" y="8" width="20" height="4" fill="cyan" /></svg>'), crosshair;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  font-size: 24px; /* 150% scaled */
+}
+
+body::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 100;
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+}
+
+body::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: radial-gradient(circle, transparent 70%, rgba(0,0,0,0.4) 100%);
+  z-index: 101;
+  pointer-events: none;
+}
+
+/* Flicker Animation */
+@keyframes flicker {
+  0% { opacity: 0.98; }
+  5% { opacity: 1; }
+  10% { opacity: 0.97; }
+  15% { opacity: 0.99; }
+  20% { opacity: 0.98; }
+  100% { opacity: 1; }
+}
+
+main {
+  animation: flicker 0.15s infinite;
+}
+
+/* Arcade Cabinet Component */
+.cabinet {
+  background: #111;
+  border: 4px solid var(--neon-cyan);
+  box-shadow: var(--shadow-cyan), inset 0 0 20px rgba(0, 246, 255, 0.2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabinet-header {
+  background: var(--neon-cyan);
+  color: #000;
+  padding: 4px 12px;
+  font-family: var(--font-arcade);
+  font-size: 12px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cabinet-content {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Arcade Button */
+.btn-arcade {
+  background: #333;
+  border: 3px solid var(--neon-pink);
+  color: var(--neon-pink);
+  font-family: var(--font-arcade);
+  font-size: 14px;
+  padding: 12px 24px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--neon-pink);
+  transition: all 0.1s;
+}
+
+.btn-arcade:hover {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+.btn-arcade:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--neon-pink);
+}
+
+.btn-green { border-color: var(--neon-green); color: var(--neon-green); box-shadow: 4px 4px 0 var(--neon-green); }
+.btn-green:hover { background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); color: #000; }
+
+.btn-yellow { border-color: var(--neon-yellow); color: var(--neon-yellow); box-shadow: 4px 4px 0 var(--neon-yellow); }
+
+.pixel-text {
+  font-family: var(--font-arcade);
+  font-size: 14px;
+  color: var(--neon-green);
+  text-shadow: var(--shadow-green);
+}
+
+.desktop-container {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: radial-gradient(#1a1a1a, #000);
+}
+
+/* Glowing Bars */
+.glow-bar-top { height: 4px; background: var(--neon-pink); box-shadow: var(--shadow-pink); width: 100%; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: var(--neon-cyan); border: 2px solid #000; box-shadow: var(--shadow-cyan); }
